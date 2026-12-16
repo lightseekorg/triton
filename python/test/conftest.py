@@ -20,9 +20,9 @@ def shadow_granularity(request):
 
 @pytest.fixture
 def with_allocator():
-    import triton
-    from triton.runtime._allocation import NullAllocator
-    from triton._internal_testing import default_alloc_fn
+    import tokenspeed_triton as triton
+    from tokenspeed_triton.runtime._allocation import NullAllocator
+    from tokenspeed_triton._internal_testing import default_alloc_fn
 
     triton.set_allocator(default_alloc_fn)
     try:
